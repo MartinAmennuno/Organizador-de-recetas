@@ -1,0 +1,45 @@
+[
+    {
+        "id": "4ba4442b-a76e-444c-aa5b-c3ac439448b1",
+        "nombre": "Picada para Hamburguesa",
+        "categoria": "Plato principal",
+        "ingredientes": [
+            "1 kg de picada de nalga",
+            "200 grs de pan rallado",
+            "2 huevos",
+            "Sal",
+            "Comino",
+            "Pimienta",
+            "Provenzal",
+            "Aji molido"
+        ],
+        "procedimientos": "1 - En un bowl poner la carne picada con los condimentos.\n2 - Batir los 2 huevos por separado y agregarlos al bowl\n3 - Agregar el pan rallado y amazar bien.\n4 - Pesar entre 100 y 150 grs para cada hamburguesa."
+    },
+    {
+        "id": "ea86f378-ce26-411f-a058-6db2c97d118b",
+        "nombre": "Tortas Fritas",
+        "categoria": "Desayunos",
+        "ingredientes": [
+            "Harina leudante - 250 grs",
+            "Harina 0000 - 250 grs",
+            "1 cdta de sal",
+            "1 cda de grasa vacuna o aceite",
+            "300 cc de agua"
+        ],
+        "procedimientos": "1 - Unir en un bowl las 2 harinas, la sal y la grasa vacuna o aceite.\n2 - Ir agregandole el agua de a poco e ir mezclando.\n3 - Amazar y cortar en peque\u00f1os trozos.\n4 - Estirar con palo de amazar y freir en aceite."
+    },
+    {
+        "id": "71e11804-400f-425a-b9a0-f129110bc8c7",
+        "nombre": "Panqueques",
+        "categoria": "Postres",
+        "ingredientes": [
+            "3 Huevos",
+            "250 grs de Harina 0000",
+            "1/2 litro de leche",
+            "1 cdta de sal",
+            "1 cdta de aceite",
+            "Manteca"
+        ],
+        "procedimientos": "1 - Poner en un bowl los 3 huevos, la harina, la leche, la sal y el aceite.\n2 - Mezclar bien hasta no dejar grumos.\n3 - En una sarten o panquequera derretir un poco de manteca y poner la \nmezcla.\n4 - Dorar de los 2 lados."
+    }
+]
