@@ -1,5 +1,7 @@
 import json
 import uuid
+import os
+import shutil
 from config import *
 from tkinter import messagebox
 
@@ -32,10 +34,10 @@ class Almacenamiento:
                                         "Receta guardada correctamente.")
             except PermissionError:
                 messagebox.showerror("Error",
-                                     "No tienes permisos para escribir en el archivo '{ruta}'.")
+                                     f"No tienes permisos para escribir en el archivo '{ruta}'.")
             except FileNotFoundError:
                 messagebox.showerror("Error",
-                                     "La ruta especificada para el archivo '{ruta}' no existe.")
+                                     f"La ruta especificada para el archivo '{ruta}' no existe.")
 
     def guardar_datos(self, total_ingredientes, nombre, menu_opciones_categorias, procedimiento):
         ''' Funcion que obtiene los datos del usuario, los agrega a un
@@ -49,18 +51,35 @@ class Almacenamiento:
         self.new_uuid = uuid.uuid4()
         self.uuid_string = str(self.new_uuid)
 
-        nueva_receta = {
-            "id": self.uuid_string,
-            "nombre": self.nombre_guardado,
-            "categoria": self.categoria_guardada,
-            "ingredientes": self.total_ingredientes_editados,
-            "procedimientos": self.procedimiento_guardado,
-        }
+        # Comprobar si el usuario ingreso una imagen.
+        if getattr(self, "ruta_imagen", None):
+            self.destino_archivo = IMAGEN_DIR
+            if not os.path.exists(self.destino_archivo):
+                os.makedirs(self.destino_archivo)
+
+            shutil.copy(self.ruta_imagen, self.destino_archivo)
+            self.nombre_archivo = os.path.basename(self.ruta_imagen)
+            self.imagen_guardada = f"{self.destino_archivo}{self.nombre_archivo}"
+
+            nueva_receta = {
+                "id": self.uuid_string,
+                "nombre": self.nombre_guardado,
+                "categoria": self.categoria_guardada,
+                "ingredientes": self.total_ingredientes_editados,
+                "procedimientos": self.procedimiento_guardado,
+                "imagen":self.imagen_guardada
+            }
+        else:
+            nueva_receta = {
+                "id": self.uuid_string,
+                "nombre": self.nombre_guardado,
+                "categoria": self.categoria_guardada,
+                "ingredientes": self.total_ingredientes_editados,
+                "procedimientos": self.procedimiento_guardado
+            }
 
         Almacenamiento.cargar_recetas(self, ARCHIVO_RECETAS)
-
         self.diccionario_recetas.append(nueva_receta)
-
         Almacenamiento.guardar_recetas(self, ARCHIVO_RECETAS, self.nombre_guardado, self.categoria_guardada)
         self.mostrar_pantalla_principal()
 
@@ -88,13 +107,31 @@ class Almacenamiento:
         self.categoria_guardada = menu_opciones_categorias.get()
         self.procedimiento_guardado = procedimiento.get("1.0", "end-1c")
 
-        nueva_receta = {
-            "id": self.id_receta,
-            "nombre": self.nombre_guardado,
-            "categoria": self.categoria_guardada,
-            "ingredientes": self.total_ingredientes_editados,
-            "procedimientos": self.procedimiento_guardado,
-        }
+        if getattr(self, "ruta_imagen", None):
+            self.destino_archivo = IMAGEN_DIR
+            if not os.path.exists(self.destino_archivo):
+                os.makedirs(self.destino_archivo)
+
+            shutil.copy(self.ruta_imagen, self.destino_archivo)
+            self.nombre_archivo = os.path.basename(self.ruta_imagen)
+            self.imagen_guardada = f"{self.destino_archivo}{self.nombre_archivo}"
+
+            nueva_receta = {
+                "id": self.id_receta,
+                "nombre": self.nombre_guardado,
+                "categoria": self.categoria_guardada,
+                "ingredientes": self.total_ingredientes_editados,
+                "procedimientos": self.procedimiento_guardado,
+                "imagen":self.imagen_guardada
+            }
+        else:
+            nueva_receta = {
+                "id": self.id_receta,
+                "nombre": self.nombre_guardado,
+                "categoria": self.categoria_guardada,
+                "ingredientes": self.total_ingredientes_editados,
+                "procedimientos": self.procedimiento_guardado
+            }
 
         Almacenamiento.cargar_recetas(self, ARCHIVO_RECETAS)
         self.diccionario_recetas.append(nueva_receta)

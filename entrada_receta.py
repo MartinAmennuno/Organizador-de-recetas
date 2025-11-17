@@ -1,8 +1,8 @@
 import tkinter as tk
 from tkinter import ttk
 from config import *
-from almacenamiento import Almacenamiento
 from manejo_recetas import ManejoDeRecetas
+from imagen import Imagen
 
 
 class entradaRecetas:
@@ -49,7 +49,7 @@ class entradaRecetas:
                                           font=(FONT, TAMAÑO_FUENTE_SUBTITULO),
                                           bg=NEGRO,
                                           fg=BLANCO)
-        self.opciones_categorias = ["Desayunos", "Postres", "Plato principal"]
+        self.opciones_categorias = CATEGORIAS
         self.menu_opciones_categorias = ttk.Combobox(self.columna_1,
                                                      values=self.opciones_categorias,
                                                      state="readonly",
@@ -219,8 +219,8 @@ class entradaRecetas:
                                      height=28,
                                      width=60,
                                      font=(TAMAÑO_FUENTE))
-        self.guardar_receta = tk.Button(self.ventana_procedimiento,
-                                        text="Guardar Receta",
+        self.agregar_imagen = tk.Button(self.ventana_procedimiento,
+                                        text="Agregar foto",
                                         height=2,
                                         width=20,
                                         relief="raised",
@@ -231,12 +231,9 @@ class entradaRecetas:
                                         bg=NARANJA,
                                         fg=BLANCO,
                                         cursor="hand2",
-                                        command=lambda: Almacenamiento.guardar_datos(
-                                            self, 
-                                            self.total_ingredientes,
-                                            self.nombre, 
-                                            self.menu_opciones_categorias, 
-                                            self.procedimiento))
+                                        command=lambda: Imagen.crear_ventana_imagen(
+                                            self
+                                        ))
 
         self.salir_pantalla_principal = tk.Button(self.ventana_procedimiento,
                                                   text="Salir",
@@ -254,5 +251,5 @@ class entradaRecetas:
 
         self.ingresa_procedimiento.pack(pady=10)
         self.procedimiento.pack(pady=5)
-        self.guardar_receta.pack(side=tk.LEFT, pady=15, padx=65)
+        self.agregar_imagen.pack(side=tk.LEFT, pady=15, padx=65)
         self.salir_pantalla_principal.pack(side=tk.LEFT, pady=15, padx=65)

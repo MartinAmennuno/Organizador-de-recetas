@@ -13,18 +13,20 @@ class PantallaPrincipal:
         self.root.attributes("-fullscreen", True)
         self.crear_ventana_inicial()
         self.root.configure(bg=NEGRO)
+        self.imagen = None
         self.root.mainloop()
 
     def mostrar_pantalla_principal(self):
-        for f in (
+        for v in (
             getattr(self, "ventana_recetas", None),
             getattr(self, "ventana_ingredientes", None),
             getattr(self, "ventana_procedimiento", None),
             getattr(self, "botones_ingredientes", None),
             getattr(self, "recetas_tree", None),
-            getattr(self, "botones_frame", None)):
-            if f:
-                f.pack_forget()
+            getattr(self, "botones_frame", None),
+            getattr(self, "ventana_imagen", None)):
+            if v:
+                v.pack_forget()
         self.ventana_principal.pack()
 
     def crear_ventana_inicial(self):

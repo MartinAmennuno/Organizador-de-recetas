@@ -15,3 +15,11 @@ BLANCO = "#EFE6DD"
 
 # Archivos
 ARCHIVO_RECETAS = "recetas.json"
+
+# Categorias
+CATEGORIAS = ["Desayunos", "Postres", "Plato principal"]
+
+# Imagenes
+IMAGEN_DIR = "Imagen\\"
+THUMBNAIL_VER_RECETA = (450, 450)
+THUMBNAIL_EDITAR = (400, 400)
